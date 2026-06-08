@@ -1,0 +1,659 @@
+{
+	"info": {
+		"_postman_id": "medicore-api-collection",
+		"name": "MediCore API",
+		"description": "Backend Spring Boot Monolithic cho nền tảng y tế số Eco-Health.\n\nTài khoản mặc định:\n- ADMIN: admin / admin123\n- DOCTOR: doctor1 / doctor123\n- PATIENT: patient1 / patient123",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{accessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		},
+		{
+			"key": "refreshToken",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "1. Auth",
+			"item": [
+				{
+					"name": "Login - Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.accessToken) {",
+									"    pm.collectionVariables.set('accessToken', res.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', res.refreshToken);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Login - Doctor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.accessToken) {",
+									"    pm.collectionVariables.set('accessToken', res.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', res.refreshToken);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"doctor1\",\n    \"password\": \"doctor123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Login - Patient",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.accessToken) {",
+									"    pm.collectionVariables.set('accessToken', res.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', res.refreshToken);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"patient1\",\n    \"password\": \"patient123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.accessToken) {",
+									"    pm.collectionVariables.set('accessToken', res.accessToken);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/refresh-token",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "refresh-token"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Admin - User Management",
+			"item": [
+				{
+					"name": "Force Logout User (userId=2)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/users/2/force-logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "admin", "users", "2", "force-logout"]
+						}
+					}
+				},
+				{
+					"name": "Lock User (userId=3)",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/users/3/lock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "admin", "users", "3", "lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock User (userId=3)",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/users/3/unlock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "admin", "users", "3", "unlock"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Doctor",
+			"item": [
+				{
+					"name": "Create Doctor",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"doctor2\",\n    \"password\": \"doctor123\",\n    \"fullName\": \"Dr. Le Van C\",\n    \"specialization\": \"Nhi khoa\",\n    \"phone\": \"0903000003\",\n    \"email\": \"doctor2@ecohealth.vn\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/doctors",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "doctors"]
+						}
+					}
+				},
+				{
+					"name": "Get All Doctors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/doctors",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "doctors"]
+						}
+					}
+				},
+				{
+					"name": "Get Doctor By Id (id=1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/doctors/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "doctors", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Doctor (id=1)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Dr. Nguyen Van A (Updated)\",\n    \"specialization\": \"Nội tim mạch\",\n    \"phone\": \"0901999999\",\n    \"email\": \"doctor1.updated@ecohealth.vn\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/doctors/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "doctors", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Doctor (id=2)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/doctors/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "doctors", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Patient",
+			"item": [
+				{
+					"name": "Create Patient",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"patient2\",\n    \"password\": \"patient123\",\n    \"fullName\": \"Nguyen Van D\",\n    \"dateOfBirth\": \"1998-10-15\",\n    \"gender\": \"MALE\",\n    \"phone\": \"0904000004\",\n    \"address\": \"Ho Chi Minh\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/patients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients"]
+						}
+					}
+				},
+				{
+					"name": "Get All Patients",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients"]
+						}
+					}
+				},
+				{
+					"name": "Get My Profile (Patient)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "me"]
+						}
+					}
+				},
+				{
+					"name": "Get Patient By Id (id=1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Patient (id=1)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Tran Thi B (Updated)\",\n    \"dateOfBirth\": \"2000-05-10\",\n    \"gender\": \"FEMALE\",\n    \"phone\": \"0902999999\",\n    \"address\": \"Da Nang\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Patient (id=2)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Medicine",
+			"item": [
+				{
+					"name": "Create Medicine",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Amoxicillin\",\n    \"unit\": \"viên\",\n    \"description\": \"Kháng sinh diệt khuẩn\",\n    \"price\": 5000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/medicines",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "medicines"]
+						}
+					}
+				},
+				{
+					"name": "Get All Medicines",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/medicines",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "medicines"]
+						}
+					}
+				},
+				{
+					"name": "Get Medicine By Id (id=1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/medicines/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "medicines", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Medicine (id=1)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Paracetamol 500mg\",\n    \"unit\": \"viên\",\n    \"description\": \"Giảm đau, hạ sốt (cập nhật)\",\n    \"price\": 3000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/medicines/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "medicines", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Medicine (id=3)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/medicines/3",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "medicines", "3"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Appointment",
+			"item": [
+				{
+					"name": "Book Appointment (Patient)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"doctorId\": 1,\n    \"appointmentTime\": \"2026-06-10T09:00:00\",\n    \"reason\": \"Khám tổng quát\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/appointments",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "appointments"]
+						}
+					}
+				},
+				{
+					"name": "Get My Appointments (Patient)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/appointments/my",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "appointments", "my"]
+						}
+					}
+				},
+				{
+					"name": "Get Doctor Appointments Today",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/appointments/doctor/today",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "appointments", "doctor", "today"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Prescription",
+			"item": [
+				{
+					"name": "Create Prescription (Doctor)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"appointmentId\": 1,\n    \"diagnosis\": \"Viêm họng cấp tính\",\n    \"items\": [\n        {\n            \"medicineId\": 1,\n            \"quantity\": 10,\n            \"dosage\": \"500mg\",\n            \"instructions\": \"Uống 1 viên, ngày 3 lần sau ăn\"\n        },\n        {\n            \"medicineId\": 2,\n            \"quantity\": 30,\n            \"dosage\": \"1000mg\",\n            \"instructions\": \"Uống 1 viên, ngày 1 lần\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/prescriptions",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "prescriptions"]
+						}
+					}
+				},
+				{
+					"name": "Get My Prescription History (Patient)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/prescriptions/my-history",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "prescriptions", "my-history"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Security Test",
+			"item": [
+				{
+					"name": "Access without Token (should 401)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "me"]
+						}
+					}
+				},
+				{
+					"name": "Patient access Admin API (should 403)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients"]
+						}
+					}
+				},
+				{
+					"name": "Use Revoked Token after Logout (should 401)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/patients/me",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "patients", "me"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
